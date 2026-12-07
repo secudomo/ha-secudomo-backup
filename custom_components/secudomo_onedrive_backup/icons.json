@@ -12,10 +12,5 @@
         }
       }
     }
-  },
-  "issues": {
-    "certificate_expiring": {
-      "default": "mdi:certificate-outline"
-    }
   }
 }
