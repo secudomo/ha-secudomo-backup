@@ -1,0 +1,105 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Diese Kombination aus Mandant, Laufwerk und Ordner ist bereits eingerichtet."
+    },
+    "error": {
+      "invalid_auth": "Authentifizierung fehlgeschlagen. Mandanten-ID, Client-ID und Zertifikat/Client-Secret prüfen.",
+      "folder_not_found": "Der Ordner konnte mit dieser Laufwerk-ID und Ordner-ID nicht gefunden werden.",
+      "access_denied": "Zugriff auf den Ordner nicht möglich. Prüfen, ob der App die Rolle „write“ auf diesem Ordner gewährt wurde.",
+      "write_failed": "Es konnte keine Testdatei im Ordner angelegt werden. Prüfen, ob die App die Rolle „write“ auf diesem Ordner hat.",
+      "invalid_provisioning_code": "Der Provisioning-Code konnte nicht gelesen werden. Bitte vollständig kopieren.",
+      "certificate_required": "Bei Zertifikats-Authentifizierung sind Zertifikat und privater Schlüssel (PEM) erforderlich.",
+      "client_secret_required": "Bei Client-Secret-Authentifizierung ist ein Client-Secret erforderlich."
+    },
+    "step": {
+      "user": {
+        "title": "SecuDomo OneDrive Backup einrichten",
+        "description": "App-Registrierung in Entra ID und Zielordner für diesen Kunden eingeben, oder einen Provisioning-Code einfügen, um diese Felder vorzubefüllen.",
+        "data": {
+          "provisioning_code": "Provisioning-Code (optional)",
+          "name": "Name",
+          "tenant_id": "Mandanten-ID",
+          "client_id": "Client-ID",
+          "auth_type": "Authentifizierungsmethode",
+          "certificate_pem": "Zertifikat und privater Schlüssel (PEM)",
+          "certificate_passphrase": "Zertifikats-Passphrase (optional)",
+          "client_secret": "Client-Secret",
+          "drive_id": "Laufwerk-ID",
+          "folder_id": "Ordner-ID"
+        },
+        "data_description": {
+          "provisioning_code": "Base64-kodiertes JSON, erzeugt von tools/provision-customer.ps1. Unten leer gelassene Felder werden daraus befüllt.",
+          "name": "Ein Anzeigename für diesen Kunden, z. B. Kundennummer oder -name.",
+          "tenant_id": "Die Verzeichnis-(Mandanten-)ID aus dem Microsoft Entra Admin Center.",
+          "client_id": "Die Anwendungs-(Client-)ID der dedizierten App-Registrierung des Kunden.",
+          "certificate_pem": "Zertifikat und zugehöriger privater Schlüssel, zusammengefügt als PEM.",
+          "drive_id": "Die Laufwerk-ID der Dokumentbibliothek bzw. des OneDrive, die den Backup-Ordner enthält.",
+          "folder_id": "Die DriveItem-ID des Backup-Ordners des Kunden."
+        }
+      },
+      "reauth_confirm": {
+        "title": "[%key:common::config_flow::title::reauth%]",
+        "description": "Das Zertifikat oder Client-Secret dieses Eintrags ist nicht mehr gültig. Bitte ein neues eingeben.",
+        "data": {
+          "auth_type": "[%key:component::secudomo_onedrive_backup::config::step::user::data::auth_type%]",
+          "certificate_pem": "[%key:component::secudomo_onedrive_backup::config::step::user::data::certificate_pem%]",
+          "certificate_passphrase": "[%key:component::secudomo_onedrive_backup::config::step::user::data::certificate_passphrase%]",
+          "client_secret": "[%key:component::secudomo_onedrive_backup::config::step::user::data::client_secret%]"
+        }
+      },
+      "reconfigure": {
+        "title": "SecuDomo OneDrive Backup neu konfigurieren",
+        "description": "[%key:component::secudomo_onedrive_backup::config::step::user::description%]",
+        "data": {
+          "provisioning_code": "[%key:component::secudomo_onedrive_backup::config::step::user::data::provisioning_code%]",
+          "name": "[%key:component::secudomo_onedrive_backup::config::step::user::data::name%]",
+          "tenant_id": "[%key:component::secudomo_onedrive_backup::config::step::user::data::tenant_id%]",
+          "client_id": "[%key:component::secudomo_onedrive_backup::config::step::user::data::client_id%]",
+          "auth_type": "[%key:component::secudomo_onedrive_backup::config::step::user::data::auth_type%]",
+          "certificate_pem": "[%key:component::secudomo_onedrive_backup::config::step::user::data::certificate_pem%]",
+          "certificate_passphrase": "[%key:component::secudomo_onedrive_backup::config::step::user::data::certificate_passphrase%]",
+          "client_secret": "[%key:component::secudomo_onedrive_backup::config::step::user::data::client_secret%]",
+          "drive_id": "[%key:component::secudomo_onedrive_backup::config::step::user::data::drive_id%]",
+          "folder_id": "[%key:component::secudomo_onedrive_backup::config::step::user::data::folder_id%]"
+        }
+      }
+    }
+  },
+  "selector": {
+    "auth_type": {
+      "options": {
+        "certificate": "Zertifikat",
+        "client_secret": "Client-Secret"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_successful_backup": {
+        "name": "Letztes erfolgreiches Backup-Upload"
+      },
+      "last_upload_status": {
+        "name": "Letzter Upload-Status",
+        "state": {
+          "ok": "OK",
+          "error": "Fehler"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "authentication_failed": {
+      "message": "Authentifizierung fehlgeschlagen"
+    },
+    "failed_to_get_folder": {
+      "message": "Ordner {folder} konnte nicht abgerufen werden"
+    }
+  },
+  "issues": {
+    "certificate_expiring": {
+      "title": "SecuDomo OneDrive Backup Zertifikat läuft ab",
+      "description": "Das Zertifikat für „{name}“ läuft am {expiry} ab. Bitte rechtzeitig ein neues Zertifikat bereitstellen, sonst funktioniert dieses Backup-Ziel danach nicht mehr."
+    }
+  }
+}

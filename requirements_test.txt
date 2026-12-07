@@ -1,0 +1,12 @@
+# Test/dev dependencies, pinned to a combination verified to work together
+# (see CHANGELOG). `pytest-homeassistant-custom-component` pins its own
+# compatible `homeassistant`/`pytest`/`pytest-asyncio` versions transitively;
+# let pip resolve those rather than re-pinning them here.
+pytest-homeassistant-custom-component==0.13.375
+ruff==0.17.6
+mypy==2.4.1
+
+# custom_components/secudomo_onedrive_backup/manifest.json requirements,
+# needed explicitly here since tests don't go through HA's own requirement
+# installer.
+msal==1.39.0

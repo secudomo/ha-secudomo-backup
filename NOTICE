@@ -1,0 +1,60 @@
+SecuDomo OneDrive Backup for Home Assistant
+Copyright 2026 SecuDomo
+
+This product includes software originally developed as part of the
+Home Assistant Core project (https://github.com/home-assistant/core),
+licensed under the Apache License, Version 2.0. See LICENSE for the
+full license text.
+
+Upstream origin
+----------------
+Fork source:     homeassistant/components/onedrive_for_business/
+Upstream repo:   https://github.com/home-assistant/core
+Upstream tag:    2026.12.0
+Upstream commit: 7574142344f54a1d052918c7ecb7c5172f2a7dcb
+
+Changes made in this fork
+--------------------------
+- Renamed the integration domain from `onedrive_for_business` to
+  `secudomo_onedrive_backup` and all related identifiers, translation
+  keys, and strings.
+- Replaced the upstream delegated OAuth2 / Application Credentials flow
+  (`application_credentials.py`, `AbstractOAuth2FlowHandler`) with app-only
+  Client Credentials authentication via MSAL (`auth.py`), using a
+  certificate (preferred) or client secret, against
+  `https://graph.microsoft.com/.default`.
+- Replaced `onedrive-personal-sdk` (built around delegated OAuth and
+  root-relative addressing) with a small hand-rolled Microsoft Graph client
+  (`graph.py`, built on `aiohttp`) that addresses every item by
+  `drive_id` + item ID/path, matching the `Files.SelectedOperations.Selected`
+  permission model this integration relies on. See
+  `docs/graph-permissions.md` for why, and for that permission's current
+  verification status.
+- Rewrote `config_flow.py` for tenant/app-registration/folder setup instead
+  of OAuth2 account linking, including a folder-access + write-test
+  validation step, an optional base64 "provisioning code", and dropped the
+  `probatio`-based folder-path-creation flow in favor of a fixed,
+  pre-provisioned `drive_id`/`folder_id`.
+- Rewrote `backup.py` for the new auth/Graph layer and a `backup_id`-based
+  file naming scheme (`{backup_id}.tar` / `{backup_id}.metadata.json`,
+  specification §7.1) rather than upstream's name/date-derived filenames.
+- Removed the drive-quota sensors and the `coordinator.py` polling
+  coordinator entirely: the app-only, folder-scoped permission is not
+  expected to expose drive quota (`docs/graph-permissions.md`), and nothing
+  else needed periodic polling. Added two push-updated sensors instead
+  ("last successful backup upload", "last upload status"), updated
+  directly by the backup agent.
+- Added `repairs.py`: a certificate-expiry repair issue (warning 30 days
+  before expiry, triggering reauth after expiry), not present upstream.
+- Added `tools/provision-customer.ps1`, `tools/offboard-customer.ps1`,
+  `tools/report-cert-expiry.ps1` for the per-customer app-registration
+  lifecycle (specification §11), none of which have upstream equivalents.
+- Dropped `quality_scale.yaml` (a Home Assistant Core development artifact
+  that does not apply to a custom integration).
+
+What has not been verified
+----------------------------
+No code in this repository has been run against a real Microsoft Entra ID
+tenant or OneDrive-for-Business subscription — see the "Not yet verified
+against a real Microsoft 365 tenant" section in README.md and the
+verification checklist in docs/graph-permissions.md before production use.
