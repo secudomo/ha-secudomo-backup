@@ -34,6 +34,18 @@ for the full list of changes from upstream.
 - `docs/graph-permissions.md` (Graph permission model and verification
   checklist — **not yet run against a real tenant**) and `docs/restore.md`.
 
+### Fixed
+- `icons.json` used an invalid schema for the certificate-expiry repair
+  issue (`issues.certificate_expiring.default`); issue icons only support a
+  `fix_flow` sub-key, and this one isn't fixable. Found by running the real
+  `hassfest` validator, which otherwise rejected the whole integration.
+- Brand assets were placed at a repo-root `brand/` directory; HACS only
+  recognizes a repository-local brand icon at
+  `custom_components/secudomo_onedrive_backup/brand/`. Found by running the
+  real HACS repository validator (`hacs/integration`), which fails the
+  whole repository without either a local icon at that path or the domain
+  being listed in the Home Assistant brands repository.
+
 ### Known gaps before production use
 - The Graph permissions spike (specification §5) has not been run against
   a real Microsoft Entra ID tenant. See the warning in `README.md` and the

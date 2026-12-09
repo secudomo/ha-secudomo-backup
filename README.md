@@ -37,6 +37,10 @@ Full background and requirements are documented in [`spezifikation.md`](spezifik
 - [x] CI: `ruff`, `mypy`, `pytest`, `hassfest`, HACS validation, tag/version
       check (`.github/workflows/ci.yml`).
 - [x] Provisioning scripts (`tools/`).
+- [x] Brand icons at `custom_components/secudomo_onedrive_backup/brand/`
+      (`icon.png` 256×256, `icon@2x.png` 512×512) — this is the path HACS
+      checks for a repository-local brand asset; a top-level `brand/` at the
+      repo root is not recognized.
 - [ ] **Graph permissions spike (specification §5) run against a real
       tenant.** This has *not* been done — see the big warning below.
 
