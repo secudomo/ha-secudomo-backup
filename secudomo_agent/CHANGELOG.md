@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+
+- Meldet die Benachrichtigungen von Home Assistant (Glocke in der Seitenleiste) an Edge.
+
 ## 0.6.0
 
 - Meldet Eckdaten von Home Assistant an Edge: Version, Port, HTTPS, interne und externe URL,

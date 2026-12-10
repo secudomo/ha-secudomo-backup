@@ -4102,6 +4102,12 @@ var haRepairSchema = external_exports.object({
   breaksInVersion: optionalText(50),
   createdAt: optionalText(50)
 });
+var haNotificationSchema = external_exports.object({
+  id: external_exports.string().min(1).max(255),
+  title: optionalText(500),
+  message: external_exports.string().max(4e3),
+  createdAt: optionalText(50)
+});
 var homeAssistantInfoSchema = external_exports.object({
   version: optionalText(100),
   /** Port der Web-Oberfläche (Standard 8123). */
@@ -4113,7 +4119,9 @@ var homeAssistantInfoSchema = external_exports.object({
   entities: count.default(null),
   areas: count.default(null),
   automations: count.default(null),
-  repairs: external_exports.array(haRepairSchema).max(200).default([])
+  repairs: external_exports.array(haRepairSchema).max(200).default([]),
+  /** Ab Agent 0.7.0. */
+  notifications: external_exports.array(haNotificationSchema).max(100).default([])
 });
 var resourcesSchema = external_exports.object({
   /** CPU-Auslastung des Hosts in Prozent (0–100). */
@@ -4784,6 +4792,14 @@ function mapRepairs(issues, translations) {
     };
   }).sort((a, b) => severities.indexOf(a.severity) - severities.indexOf(b.severity));
 }
+function mapNotifications(list) {
+  return list.filter((n) => n.notification_id).map((n) => ({
+    id: n.notification_id.slice(0, 255),
+    title: clip(n.title, 500),
+    message: (n.message ?? "").slice(0, 4e3),
+    createdAt: clip(n.created_at, 50)
+  })).sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? "")).slice(0, 100);
+}
 function mapHomeAssistantInfo(input) {
   const port = input.core?.port;
   return {
@@ -4795,7 +4811,8 @@ function mapHomeAssistantInfo(input) {
     entities: input.states ? input.states.length : null,
     areas: input.areas ? input.areas.length : null,
     automations: input.states ? input.states.filter((s) => s.entity_id.startsWith("automation.")).length : null,
-    repairs: input.repairs ?? []
+    repairs: input.repairs ?? [],
+    notifications: input.notifications ?? []
   };
 }
 async function loadRepairs(call, language) {
@@ -4872,10 +4889,21 @@ function createCollector(deps) {
           settle("get_config", call({ type: "get_config" })),
           settle("area_registry", call({ type: "config/area_registry/list" }))
         ]);
+        const notifications = await settle(
+          "persistent_notification",
+          call({ type: "persistent_notification/get" })
+        );
         const repairs = await settle("repairs", loadRepairs(call, config?.language || "de"));
         if (states) updateEntities = mapUpdateEntities(states, registry ?? []);
         if (entries) integrations = mapIntegrations(entries, manifests ?? []);
-        homeAssistant = mapHomeAssistantInfo({ core, config, states, areas, repairs });
+        homeAssistant = mapHomeAssistantInfo({
+          core,
+          config,
+          states,
+          areas,
+          repairs,
+          notifications: notifications ? mapNotifications(notifications) : []
+        });
       } finally {
         ha.close();
       }
@@ -4926,7 +4954,7 @@ function createCollector(deps) {
 
 // src/config.ts
 import { readFile as readFile2 } from "node:fs/promises";
-var AGENT_VERSION = "0.6.0";
+var AGENT_VERSION = "0.7.0";
 var blankToUndefined = (v) => typeof v === "string" && v.trim() === "" ? void 0 : v;
 var optionsSchema = external_exports.object({
   api_url: external_exports.string().url("api_url muss eine URL sein, z. B. https://api.edge.secudomo.de"),

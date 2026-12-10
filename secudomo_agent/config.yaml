@@ -3,7 +3,7 @@
 # Add-on-Repository auf GitHub. `version` muss zu package.json und src/config.ts passen,
 # sonst schlägt ein Test fehl.
 name: SecuDomo Agent
-version: '0.6.0'
+version: '0.7.0'
 slug: secudomo_agent
 description: Verbindet Home Assistant mit SecuDomo Edge und richtet Fernzugriff (NetBird), Terminal, File editor und Backups selbst ein. Nach der Installation unter „Konfiguration“ den Installationscode eintragen.
 url: https://edge.secudomo.de
