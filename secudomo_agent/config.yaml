@@ -3,9 +3,9 @@
 # Add-on-Repository auf GitHub. `version` muss zu package.json und src/config.ts passen,
 # sonst schlägt ein Test fehl.
 name: SecuDomo Agent
-version: '0.3.0'
+version: '0.6.0'
 slug: secudomo_agent
-description: Meldet Zustand, Ressourcen und Updates an SecuDomo Edge, führt freigegebene Updates aus und sichert Backups über Edge.
+description: Verbindet Home Assistant mit SecuDomo Edge und richtet Fernzugriff (NetBird), Terminal, File editor und Backups selbst ein. Nach der Installation unter „Konfiguration“ den Installationscode eintragen.
 url: https://edge.secudomo.de
 arch:
   - aarch64
@@ -16,8 +16,10 @@ startup: application
 boot: auto
 # Kein s6-Overlay im Image: Node läuft als PID 1 und behandelt SIGTERM selbst.
 init: false
-# Supervisor-API: lesen, Updates auslösen, Backups lesen und (Teil-)Wiederherstellung.
-# `manager` umfasst die Backup-Rechte; `admin` ist nicht nötig.
+# Supervisor-API: lesen, Updates auslösen, Backups lesen und (Teil-)Wiederherstellung,
+# Add-ons aus dem Store installieren und konfigurieren (NetBird, Terminal, File editor,
+# Watchdog).
+# `manager` umfasst all das; `admin` ist nicht nötig.
 hassio_api: true
 hassio_role: manager
 # Home-Assistant-API (WebSocket über den Supervisor): Update-Entitäten, Integrationen.
@@ -38,5 +40,3 @@ schema:
   # Installationscode aus Edge („Gateway anlegen“ bzw. „Neu anmelden“). Nach der
   # Anmeldung nicht mehr nötig; ein neuer Code löst eine neue Anmeldung aus.
   install_code: str?
-  # Nur für Gateways mit Agent 0.2.x: altes Token, wird beim Umstieg einmal benutzt.
-  token: password?

@@ -370,104 +370,104 @@ ZodError.create = (issues) => {
 
 // ../../../../../node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/locales/en.js
 var errorMap = (issue, _ctx) => {
-  let message3;
+  let message4;
   switch (issue.code) {
     case ZodIssueCode.invalid_type:
       if (issue.received === ZodParsedType.undefined) {
-        message3 = "Required";
+        message4 = "Required";
       } else {
-        message3 = `Expected ${issue.expected}, received ${issue.received}`;
+        message4 = `Expected ${issue.expected}, received ${issue.received}`;
       }
       break;
     case ZodIssueCode.invalid_literal:
-      message3 = `Invalid literal value, expected ${JSON.stringify(issue.expected, util.jsonStringifyReplacer)}`;
+      message4 = `Invalid literal value, expected ${JSON.stringify(issue.expected, util.jsonStringifyReplacer)}`;
       break;
     case ZodIssueCode.unrecognized_keys:
-      message3 = `Unrecognized key(s) in object: ${util.joinValues(issue.keys, ", ")}`;
+      message4 = `Unrecognized key(s) in object: ${util.joinValues(issue.keys, ", ")}`;
       break;
     case ZodIssueCode.invalid_union:
-      message3 = `Invalid input`;
+      message4 = `Invalid input`;
       break;
     case ZodIssueCode.invalid_union_discriminator:
-      message3 = `Invalid discriminator value. Expected ${util.joinValues(issue.options)}`;
+      message4 = `Invalid discriminator value. Expected ${util.joinValues(issue.options)}`;
       break;
     case ZodIssueCode.invalid_enum_value:
-      message3 = `Invalid enum value. Expected ${util.joinValues(issue.options)}, received '${issue.received}'`;
+      message4 = `Invalid enum value. Expected ${util.joinValues(issue.options)}, received '${issue.received}'`;
       break;
     case ZodIssueCode.invalid_arguments:
-      message3 = `Invalid function arguments`;
+      message4 = `Invalid function arguments`;
       break;
     case ZodIssueCode.invalid_return_type:
-      message3 = `Invalid function return type`;
+      message4 = `Invalid function return type`;
       break;
     case ZodIssueCode.invalid_date:
-      message3 = `Invalid date`;
+      message4 = `Invalid date`;
       break;
     case ZodIssueCode.invalid_string:
       if (typeof issue.validation === "object") {
         if ("includes" in issue.validation) {
-          message3 = `Invalid input: must include "${issue.validation.includes}"`;
+          message4 = `Invalid input: must include "${issue.validation.includes}"`;
           if (typeof issue.validation.position === "number") {
-            message3 = `${message3} at one or more positions greater than or equal to ${issue.validation.position}`;
+            message4 = `${message4} at one or more positions greater than or equal to ${issue.validation.position}`;
           }
         } else if ("startsWith" in issue.validation) {
-          message3 = `Invalid input: must start with "${issue.validation.startsWith}"`;
+          message4 = `Invalid input: must start with "${issue.validation.startsWith}"`;
         } else if ("endsWith" in issue.validation) {
-          message3 = `Invalid input: must end with "${issue.validation.endsWith}"`;
+          message4 = `Invalid input: must end with "${issue.validation.endsWith}"`;
         } else {
           util.assertNever(issue.validation);
         }
       } else if (issue.validation !== "regex") {
-        message3 = `Invalid ${issue.validation}`;
+        message4 = `Invalid ${issue.validation}`;
       } else {
-        message3 = "Invalid";
+        message4 = "Invalid";
       }
       break;
     case ZodIssueCode.too_small:
       if (issue.type === "array")
-        message3 = `Array must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `more than`} ${issue.minimum} element(s)`;
+        message4 = `Array must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `more than`} ${issue.minimum} element(s)`;
       else if (issue.type === "string")
-        message3 = `String must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `over`} ${issue.minimum} character(s)`;
+        message4 = `String must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `over`} ${issue.minimum} character(s)`;
       else if (issue.type === "number")
-        message3 = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
+        message4 = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
       else if (issue.type === "bigint")
-        message3 = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
+        message4 = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
       else if (issue.type === "date")
-        message3 = `Date must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${new Date(Number(issue.minimum))}`;
+        message4 = `Date must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${new Date(Number(issue.minimum))}`;
       else
-        message3 = "Invalid input";
+        message4 = "Invalid input";
       break;
     case ZodIssueCode.too_big:
       if (issue.type === "array")
-        message3 = `Array must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `less than`} ${issue.maximum} element(s)`;
+        message4 = `Array must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `less than`} ${issue.maximum} element(s)`;
       else if (issue.type === "string")
-        message3 = `String must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `under`} ${issue.maximum} character(s)`;
+        message4 = `String must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `under`} ${issue.maximum} character(s)`;
       else if (issue.type === "number")
-        message3 = `Number must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
+        message4 = `Number must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
       else if (issue.type === "bigint")
-        message3 = `BigInt must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
+        message4 = `BigInt must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
       else if (issue.type === "date")
-        message3 = `Date must be ${issue.exact ? `exactly` : issue.inclusive ? `smaller than or equal to` : `smaller than`} ${new Date(Number(issue.maximum))}`;
+        message4 = `Date must be ${issue.exact ? `exactly` : issue.inclusive ? `smaller than or equal to` : `smaller than`} ${new Date(Number(issue.maximum))}`;
       else
-        message3 = "Invalid input";
+        message4 = "Invalid input";
       break;
     case ZodIssueCode.custom:
-      message3 = `Invalid input`;
+      message4 = `Invalid input`;
       break;
     case ZodIssueCode.invalid_intersection_types:
-      message3 = `Intersection results could not be merged`;
+      message4 = `Intersection results could not be merged`;
       break;
     case ZodIssueCode.not_multiple_of:
-      message3 = `Number must be a multiple of ${issue.multipleOf}`;
+      message4 = `Number must be a multiple of ${issue.multipleOf}`;
       break;
     case ZodIssueCode.not_finite:
-      message3 = "Number must be finite";
+      message4 = "Number must be finite";
       break;
     default:
-      message3 = _ctx.defaultError;
+      message4 = _ctx.defaultError;
       util.assertNever(issue);
   }
-  return { message: message3 };
+  return { message: message4 };
 };
 var en_default = errorMap;
 
@@ -482,8 +482,8 @@ function getErrorMap() {
 
 // ../../../../../node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
-  const { data, path: path3, errorMaps, issueData } = params;
-  const fullPath = [...path3, ...issueData.path || []];
+  const { data, path: path4, errorMaps, issueData } = params;
+  const fullPath = [...path4, ...issueData.path || []];
   const fullIssue = {
     ...issueData,
     path: fullPath
@@ -593,17 +593,17 @@ var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 // ../../../../../node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/helpers/errorUtil.js
 var errorUtil;
 (function(errorUtil2) {
-  errorUtil2.errToObj = (message3) => typeof message3 === "string" ? { message: message3 } : message3 || {};
-  errorUtil2.toString = (message3) => typeof message3 === "string" ? message3 : message3?.message;
+  errorUtil2.errToObj = (message4) => typeof message4 === "string" ? { message: message4 } : message4 || {};
+  errorUtil2.toString = (message4) => typeof message4 === "string" ? message4 : message4?.message;
 })(errorUtil || (errorUtil = {}));
 
 // ../../../../../node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path3, key) {
+  constructor(parent, value, path4, key) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
-    this._path = path3;
+    this._path = path4;
     this._key = key;
   }
   get path() {
@@ -646,16 +646,16 @@ function processCreateParams(params) {
   if (errorMap2)
     return { errorMap: errorMap2, description };
   const customMap = (iss, ctx) => {
-    const { message: message3 } = params;
+    const { message: message4 } = params;
     if (iss.code === "invalid_enum_value") {
-      return { message: message3 ?? ctx.defaultError };
+      return { message: message4 ?? ctx.defaultError };
     }
     if (typeof ctx.data === "undefined") {
-      return { message: message3 ?? required_error ?? ctx.defaultError };
+      return { message: message4 ?? required_error ?? ctx.defaultError };
     }
     if (iss.code !== "invalid_type")
       return { message: ctx.defaultError };
-    return { message: message3 ?? invalid_type_error ?? ctx.defaultError };
+    return { message: message4 ?? invalid_type_error ?? ctx.defaultError };
   };
   return { errorMap: customMap, description };
 }
@@ -781,14 +781,14 @@ var ZodType = class {
     const result = await (isAsync(maybeAsyncResult) ? maybeAsyncResult : Promise.resolve(maybeAsyncResult));
     return handleResult(ctx, result);
   }
-  refine(check, message3) {
+  refine(check, message4) {
     const getIssueProperties = (val) => {
-      if (typeof message3 === "string" || typeof message3 === "undefined") {
-        return { message: message3 };
-      } else if (typeof message3 === "function") {
-        return message3(val);
+      if (typeof message4 === "string" || typeof message4 === "undefined") {
+        return { message: message4 };
+      } else if (typeof message4 === "function") {
+        return message4(val);
       } else {
-        return message3;
+        return message4;
       }
     };
     return this._refinement((val, ctx) => {
@@ -1324,11 +1324,11 @@ var ZodString = class _ZodString extends ZodType {
     }
     return { status: status.value, value: input.data };
   }
-  _regex(regex, validation, message3) {
+  _regex(regex, validation, message4) {
     return this.refinement((data) => regex.test(data), {
       validation,
       code: ZodIssueCode.invalid_string,
-      ...errorUtil.errToObj(message3)
+      ...errorUtil.errToObj(message4)
     });
   }
   _addCheck(check) {
@@ -1337,37 +1337,37 @@ var ZodString = class _ZodString extends ZodType {
       checks: [...this._def.checks, check]
     });
   }
-  email(message3) {
-    return this._addCheck({ kind: "email", ...errorUtil.errToObj(message3) });
+  email(message4) {
+    return this._addCheck({ kind: "email", ...errorUtil.errToObj(message4) });
   }
-  url(message3) {
-    return this._addCheck({ kind: "url", ...errorUtil.errToObj(message3) });
+  url(message4) {
+    return this._addCheck({ kind: "url", ...errorUtil.errToObj(message4) });
   }
-  emoji(message3) {
-    return this._addCheck({ kind: "emoji", ...errorUtil.errToObj(message3) });
+  emoji(message4) {
+    return this._addCheck({ kind: "emoji", ...errorUtil.errToObj(message4) });
   }
-  uuid(message3) {
-    return this._addCheck({ kind: "uuid", ...errorUtil.errToObj(message3) });
+  uuid(message4) {
+    return this._addCheck({ kind: "uuid", ...errorUtil.errToObj(message4) });
   }
-  nanoid(message3) {
-    return this._addCheck({ kind: "nanoid", ...errorUtil.errToObj(message3) });
+  nanoid(message4) {
+    return this._addCheck({ kind: "nanoid", ...errorUtil.errToObj(message4) });
   }
-  cuid(message3) {
-    return this._addCheck({ kind: "cuid", ...errorUtil.errToObj(message3) });
+  cuid(message4) {
+    return this._addCheck({ kind: "cuid", ...errorUtil.errToObj(message4) });
   }
-  cuid2(message3) {
-    return this._addCheck({ kind: "cuid2", ...errorUtil.errToObj(message3) });
+  cuid2(message4) {
+    return this._addCheck({ kind: "cuid2", ...errorUtil.errToObj(message4) });
   }
-  ulid(message3) {
-    return this._addCheck({ kind: "ulid", ...errorUtil.errToObj(message3) });
+  ulid(message4) {
+    return this._addCheck({ kind: "ulid", ...errorUtil.errToObj(message4) });
   }
-  base64(message3) {
-    return this._addCheck({ kind: "base64", ...errorUtil.errToObj(message3) });
+  base64(message4) {
+    return this._addCheck({ kind: "base64", ...errorUtil.errToObj(message4) });
   }
-  base64url(message3) {
+  base64url(message4) {
     return this._addCheck({
       kind: "base64url",
-      ...errorUtil.errToObj(message3)
+      ...errorUtil.errToObj(message4)
     });
   }
   jwt(options) {
@@ -1397,8 +1397,8 @@ var ZodString = class _ZodString extends ZodType {
       ...errorUtil.errToObj(options?.message)
     });
   }
-  date(message3) {
-    return this._addCheck({ kind: "date", message: message3 });
+  date(message4) {
+    return this._addCheck({ kind: "date", message: message4 });
   }
   time(options) {
     if (typeof options === "string") {
@@ -1414,14 +1414,14 @@ var ZodString = class _ZodString extends ZodType {
       ...errorUtil.errToObj(options?.message)
     });
   }
-  duration(message3) {
-    return this._addCheck({ kind: "duration", ...errorUtil.errToObj(message3) });
+  duration(message4) {
+    return this._addCheck({ kind: "duration", ...errorUtil.errToObj(message4) });
   }
-  regex(regex, message3) {
+  regex(regex, message4) {
     return this._addCheck({
       kind: "regex",
       regex,
-      ...errorUtil.errToObj(message3)
+      ...errorUtil.errToObj(message4)
     });
   }
   includes(value, options) {
@@ -1432,46 +1432,46 @@ var ZodString = class _ZodString extends ZodType {
       ...errorUtil.errToObj(options?.message)
     });
   }
-  startsWith(value, message3) {
+  startsWith(value, message4) {
     return this._addCheck({
       kind: "startsWith",
       value,
-      ...errorUtil.errToObj(message3)
+      ...errorUtil.errToObj(message4)
     });
   }
-  endsWith(value, message3) {
+  endsWith(value, message4) {
     return this._addCheck({
       kind: "endsWith",
       value,
-      ...errorUtil.errToObj(message3)
+      ...errorUtil.errToObj(message4)
     });
   }
-  min(minLength, message3) {
+  min(minLength, message4) {
     return this._addCheck({
       kind: "min",
       value: minLength,
-      ...errorUtil.errToObj(message3)
+      ...errorUtil.errToObj(message4)
     });
   }
-  max(maxLength, message3) {
+  max(maxLength, message4) {
     return this._addCheck({
       kind: "max",
       value: maxLength,
-      ...errorUtil.errToObj(message3)
+      ...errorUtil.errToObj(message4)
     });
   }
-  length(len, message3) {
+  length(len, message4) {
     return this._addCheck({
       kind: "length",
       value: len,
-      ...errorUtil.errToObj(message3)
+      ...errorUtil.errToObj(message4)
     });
   }
   /**
    * Equivalent to `.min(1)`
    */
-  nonempty(message3) {
-    return this.min(1, errorUtil.errToObj(message3));
+  nonempty(message4) {
+    return this.min(1, errorUtil.errToObj(message4));
   }
   trim() {
     return new _ZodString({
@@ -1664,19 +1664,19 @@ var ZodNumber = class _ZodNumber extends ZodType {
     }
     return { status: status.value, value: input.data };
   }
-  gte(value, message3) {
-    return this.setLimit("min", value, true, errorUtil.toString(message3));
+  gte(value, message4) {
+    return this.setLimit("min", value, true, errorUtil.toString(message4));
   }
-  gt(value, message3) {
-    return this.setLimit("min", value, false, errorUtil.toString(message3));
+  gt(value, message4) {
+    return this.setLimit("min", value, false, errorUtil.toString(message4));
   }
-  lte(value, message3) {
-    return this.setLimit("max", value, true, errorUtil.toString(message3));
+  lte(value, message4) {
+    return this.setLimit("max", value, true, errorUtil.toString(message4));
   }
-  lt(value, message3) {
-    return this.setLimit("max", value, false, errorUtil.toString(message3));
+  lt(value, message4) {
+    return this.setLimit("max", value, false, errorUtil.toString(message4));
   }
-  setLimit(kind, value, inclusive, message3) {
+  setLimit(kind, value, inclusive, message4) {
     return new _ZodNumber({
       ...this._def,
       checks: [
@@ -1685,7 +1685,7 @@ var ZodNumber = class _ZodNumber extends ZodType {
           kind,
           value,
           inclusive,
-          message: errorUtil.toString(message3)
+          message: errorUtil.toString(message4)
         }
       ]
     });
@@ -1696,68 +1696,68 @@ var ZodNumber = class _ZodNumber extends ZodType {
       checks: [...this._def.checks, check]
     });
   }
-  int(message3) {
+  int(message4) {
     return this._addCheck({
       kind: "int",
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
-  positive(message3) {
+  positive(message4) {
     return this._addCheck({
       kind: "min",
       value: 0,
       inclusive: false,
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
-  negative(message3) {
+  negative(message4) {
     return this._addCheck({
       kind: "max",
       value: 0,
       inclusive: false,
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
-  nonpositive(message3) {
+  nonpositive(message4) {
     return this._addCheck({
       kind: "max",
       value: 0,
       inclusive: true,
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
-  nonnegative(message3) {
+  nonnegative(message4) {
     return this._addCheck({
       kind: "min",
       value: 0,
       inclusive: true,
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
-  multipleOf(value, message3) {
+  multipleOf(value, message4) {
     return this._addCheck({
       kind: "multipleOf",
       value,
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
-  finite(message3) {
+  finite(message4) {
     return this._addCheck({
       kind: "finite",
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
-  safe(message3) {
+  safe(message4) {
     return this._addCheck({
       kind: "min",
       inclusive: true,
       value: Number.MIN_SAFE_INTEGER,
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     })._addCheck({
       kind: "max",
       inclusive: true,
       value: Number.MAX_SAFE_INTEGER,
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
   get minValue() {
@@ -1880,19 +1880,19 @@ var ZodBigInt = class _ZodBigInt extends ZodType {
     });
     return INVALID;
   }
-  gte(value, message3) {
-    return this.setLimit("min", value, true, errorUtil.toString(message3));
+  gte(value, message4) {
+    return this.setLimit("min", value, true, errorUtil.toString(message4));
   }
-  gt(value, message3) {
-    return this.setLimit("min", value, false, errorUtil.toString(message3));
+  gt(value, message4) {
+    return this.setLimit("min", value, false, errorUtil.toString(message4));
   }
-  lte(value, message3) {
-    return this.setLimit("max", value, true, errorUtil.toString(message3));
+  lte(value, message4) {
+    return this.setLimit("max", value, true, errorUtil.toString(message4));
   }
-  lt(value, message3) {
-    return this.setLimit("max", value, false, errorUtil.toString(message3));
+  lt(value, message4) {
+    return this.setLimit("max", value, false, errorUtil.toString(message4));
   }
-  setLimit(kind, value, inclusive, message3) {
+  setLimit(kind, value, inclusive, message4) {
     return new _ZodBigInt({
       ...this._def,
       checks: [
@@ -1901,7 +1901,7 @@ var ZodBigInt = class _ZodBigInt extends ZodType {
           kind,
           value,
           inclusive,
-          message: errorUtil.toString(message3)
+          message: errorUtil.toString(message4)
         }
       ]
     });
@@ -1912,43 +1912,43 @@ var ZodBigInt = class _ZodBigInt extends ZodType {
       checks: [...this._def.checks, check]
     });
   }
-  positive(message3) {
+  positive(message4) {
     return this._addCheck({
       kind: "min",
       value: BigInt(0),
       inclusive: false,
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
-  negative(message3) {
+  negative(message4) {
     return this._addCheck({
       kind: "max",
       value: BigInt(0),
       inclusive: false,
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
-  nonpositive(message3) {
+  nonpositive(message4) {
     return this._addCheck({
       kind: "max",
       value: BigInt(0),
       inclusive: true,
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
-  nonnegative(message3) {
+  nonnegative(message4) {
     return this._addCheck({
       kind: "min",
       value: BigInt(0),
       inclusive: true,
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
-  multipleOf(value, message3) {
+  multipleOf(value, message4) {
     return this._addCheck({
       kind: "multipleOf",
       value,
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
   get minValue() {
@@ -2071,18 +2071,18 @@ var ZodDate = class _ZodDate extends ZodType {
       checks: [...this._def.checks, check]
     });
   }
-  min(minDate, message3) {
+  min(minDate, message4) {
     return this._addCheck({
       kind: "min",
       value: minDate.getTime(),
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
-  max(maxDate, message3) {
+  max(maxDate, message4) {
     return this._addCheck({
       kind: "max",
       value: maxDate.getTime(),
-      message: errorUtil.toString(message3)
+      message: errorUtil.toString(message4)
     });
   }
   get minDate() {
@@ -2314,26 +2314,26 @@ var ZodArray = class _ZodArray extends ZodType {
   get element() {
     return this._def.type;
   }
-  min(minLength, message3) {
+  min(minLength, message4) {
     return new _ZodArray({
       ...this._def,
-      minLength: { value: minLength, message: errorUtil.toString(message3) }
+      minLength: { value: minLength, message: errorUtil.toString(message4) }
     });
   }
-  max(maxLength, message3) {
+  max(maxLength, message4) {
     return new _ZodArray({
       ...this._def,
-      maxLength: { value: maxLength, message: errorUtil.toString(message3) }
+      maxLength: { value: maxLength, message: errorUtil.toString(message4) }
     });
   }
-  length(len, message3) {
+  length(len, message4) {
     return new _ZodArray({
       ...this._def,
-      exactLength: { value: len, message: errorUtil.toString(message3) }
+      exactLength: { value: len, message: errorUtil.toString(message4) }
     });
   }
-  nonempty(message3) {
-    return this.min(1, message3);
+  nonempty(message4) {
+    return this.min(1, message4);
   }
 };
 ZodArray.create = (schema, params) => {
@@ -2476,17 +2476,17 @@ var ZodObject = class _ZodObject extends ZodType {
   get shape() {
     return this._def.shape();
   }
-  strict(message3) {
+  strict(message4) {
     errorUtil.errToObj;
     return new _ZodObject({
       ...this._def,
       unknownKeys: "strict",
-      ...message3 !== void 0 ? {
+      ...message4 !== void 0 ? {
         errorMap: (issue, ctx) => {
           const defaultError = this._def.errorMap?.(issue, ctx).message ?? ctx.defaultError;
           if (issue.code === "unrecognized_keys")
             return {
-              message: errorUtil.errToObj(message3).message ?? defaultError
+              message: errorUtil.errToObj(message4).message ?? defaultError
             };
           return {
             message: defaultError
@@ -3242,23 +3242,23 @@ var ZodSet = class _ZodSet extends ZodType {
       return finalizeSet(elements);
     }
   }
-  min(minSize, message3) {
+  min(minSize, message4) {
     return new _ZodSet({
       ...this._def,
-      minSize: { value: minSize, message: errorUtil.toString(message3) }
+      minSize: { value: minSize, message: errorUtil.toString(message4) }
     });
   }
-  max(maxSize, message3) {
+  max(maxSize, message4) {
     return new _ZodSet({
       ...this._def,
-      maxSize: { value: maxSize, message: errorUtil.toString(message3) }
+      maxSize: { value: maxSize, message: errorUtil.toString(message4) }
     });
   }
-  size(size, message3) {
-    return this.min(size, message3).max(size, message3);
+  size(size, message4) {
+    return this.min(size, message4).max(size, message4);
   }
-  nonempty(message3) {
-    return this.min(1, message3);
+  nonempty(message4) {
+    return this.min(1, message4);
   }
 };
 ZodSet.create = (valueType, params) => {
@@ -4085,6 +4085,36 @@ var integrationSchema = external_exports.object({
   custom: external_exports.boolean().default(false)
 });
 var nonNegative = external_exports.number().nonnegative();
+var count = external_exports.number().int().nonnegative().nullable();
+var optionalText = (max) => external_exports.string().max(max).nullable().default(null);
+var REPAIR_SEVERITIES = ["critical", "error", "warning"];
+var haRepairSchema = external_exports.object({
+  /** Integration, die die Reparatur meldet, z. B. `hassio` oder `homeassistant`. */
+  domain: external_exports.string().min(1).max(100),
+  issueId: external_exports.string().min(1).max(255),
+  severity: external_exports.enum(REPAIR_SEVERITIES).catch("warning"),
+  /** Titel in der Sprache von Home Assistant; ohne Übersetzung der technische Schlüssel. */
+  title: external_exports.string().min(1).max(500),
+  learnMoreUrl: optionalText(500),
+  /** Lässt sich in Home Assistant über „Reparieren“ beheben. */
+  fixable: external_exports.boolean().default(false),
+  /** Ab dieser HA-Version funktioniert etwas nicht mehr. */
+  breaksInVersion: optionalText(50),
+  createdAt: optionalText(50)
+});
+var homeAssistantInfoSchema = external_exports.object({
+  version: optionalText(100),
+  /** Port der Web-Oberfläche (Standard 8123). */
+  port: external_exports.number().int().min(1).max(65535).nullable().default(null),
+  /** Web-Oberfläche per HTTPS (eigenes Zertifikat in HA). */
+  ssl: external_exports.boolean().nullable().default(null),
+  internalUrl: optionalText(500),
+  externalUrl: optionalText(500),
+  entities: count.default(null),
+  areas: count.default(null),
+  automations: count.default(null),
+  repairs: external_exports.array(haRepairSchema).max(200).default([])
+});
 var resourcesSchema = external_exports.object({
   /** CPU-Auslastung des Hosts in Prozent (0–100). */
   cpuPercent: external_exports.number().min(0).max(100).nullable(),
@@ -4122,11 +4152,13 @@ var heartbeatSchema = external_exports.object({
   /** Zeitpunkt der Erhebung auf dem Gateway (ISO-8601). */
   collectedAt: external_exports.string().datetime({ offset: true }),
   system: systemInfoSchema,
-  /** Ab Agent 0.2.0; ältere Agenten melden keine Interfaces. */
-  networkInterfaces: external_exports.array(networkInterfaceSchema).max(50).default([]),
+  /** Host-Interfaces aus der Supervisor-API (MACs für die Zuordnung in NetBird). */
+  networkInterfaces: external_exports.array(networkInterfaceSchema).max(50),
   resources: resourcesSchema,
   components: external_exports.array(componentSchema).max(1e3),
   integrations: external_exports.array(integrationSchema).max(2e3),
+  /** Ab Agent 0.6.0; ältere Agenten schicken nichts. */
+  homeAssistant: homeAssistantInfoSchema.nullable().default(null),
   /** Teilfehler bei der Erhebung, z. B. „WebSocket zu Home Assistant nicht erreichbar“. */
   collectErrors: external_exports.array(external_exports.string().max(500)).max(50).default([])
 });
@@ -4152,14 +4184,27 @@ var agentRestoreCommandSchema = external_exports.object({
   type: external_exports.literal("restore"),
   backup: external_exports.object({ id: external_exports.string(), slug: external_exports.string(), name: external_exports.string() })
 });
+var agentBackupCommandSchema = external_exports.object({
+  id: external_exports.string(),
+  type: external_exports.literal("backup")
+});
 var agentCommandSchema = external_exports.discriminatedUnion("type", [
   agentUpdateCommandSchema,
-  agentRestoreCommandSchema
+  agentRestoreCommandSchema,
+  agentBackupCommandSchema
 ]);
+var gatewaySetupSchema = external_exports.object({
+  remoteAccess: external_exports.boolean(),
+  /** Edge kennt das Gerät schon in NetBird: kein neuer Setup-Key nötig. */
+  netbirdJoined: external_exports.boolean(),
+  backupEnabled: external_exports.boolean()
+});
 var heartbeatResponseSchema = external_exports.object({
   commands: external_exports.array(agentCommandSchema),
   /** Gewünschter Abstand bis zum nächsten Heartbeat. */
-  heartbeatIntervalSeconds: external_exports.number().int().positive()
+  heartbeatIntervalSeconds: external_exports.number().int().positive(),
+  /** Soll-Zustand der Einrichtung (siehe `GatewaySetup`). */
+  setup: gatewaySetupSchema
 });
 var commandResultSchema = external_exports.object({
   status: external_exports.enum(["running", "succeeded", "failed"]),
@@ -4171,12 +4216,16 @@ var startUpdatesSchema = external_exports.object({
 });
 
 // ../../../shared/src/gateway.ts
-var optionalText = (max) => external_exports.string().trim().max(max).transform((v) => v === "" ? null : v).nullable().optional();
+var optionalText2 = (max) => external_exports.string().trim().max(max).transform((v) => v === "" ? null : v).nullable().optional();
 var createGatewaySchema = external_exports.object({
   name: external_exports.string().trim().min(1, "Name ist erforderlich").max(120),
-  customerName: optionalText(200),
-  location: optionalText(200),
-  notes: optionalText(2e3)
+  customerName: optionalText2(200),
+  location: optionalText2(200),
+  notes: optionalText2(2e3),
+  /** Fernzugriff: Der Agent richtet NetBird ein (Setup-Key holt er bei Edge ab). */
+  remoteAccess: external_exports.boolean().default(true),
+  /** Backups: HA sichert automatisch, der Agent lädt die Backups nach Edge hoch. */
+  backupEnabled: external_exports.boolean().default(true)
 });
 var updateGatewaySchema = createGatewaySchema.partial();
 
@@ -4210,7 +4259,7 @@ var assignNetbirdPeerSchema = external_exports.object({
 
 // ../../../shared/src/device.ts
 var enrollRequestSchema = external_exports.object({
-  installCode: external_exports.string().trim().min(1).max(64).optional(),
+  installCode: external_exports.string().trim().min(1).max(64),
   /** Öffentlicher Ed25519-Schlüssel als JWK-`x` (base64url, 32 Byte). */
   publicKey: external_exports.string().regex(/^[A-Za-z0-9_-]{43}$/, "Ed25519-Schl\xFCssel (base64url) erwartet")
 });
@@ -4232,10 +4281,20 @@ var backupPasswordSchema = external_exports.object({
   password: external_exports.string().min(1).max(500)
 });
 
+// ../../../shared/src/settings.ts
+var HEARTBEAT_INTERVAL_LIMITS = { min: 10, max: 3600 };
+var METRICS_SAMPLE_LIMITS = { min: 0, max: 86400 };
+var updateEdgeSettingsSchema = external_exports.object({
+  heartbeatIntervalSeconds: external_exports.number().int().min(HEARTBEAT_INTERVAL_LIMITS.min).max(HEARTBEAT_INTERVAL_LIMITS.max).optional(),
+  metricsSampleSeconds: external_exports.number().int().min(METRICS_SAMPLE_LIMITS.min).max(METRICS_SAMPLE_LIMITS.max).optional(),
+  /** Gruppen-ID aus NetBird; `null` setzt auf den Standard zurück. */
+  netbirdGroupId: external_exports.string().trim().min(1).max(100).nullable().optional()
+}).strict();
+
 // src/api.ts
 var EdgeApiError = class extends Error {
-  constructor(status, message3, code) {
-    super(message3);
+  constructor(status, message4, code) {
+    super(message4);
     this.status = status;
     this.code = code;
     this.name = "EdgeApiError";
@@ -4243,8 +4302,8 @@ var EdgeApiError = class extends Error {
 };
 function createEdgeApi(baseUrl, auth, fetchImpl = fetch) {
   const base = baseUrl.replace(/\/+$/, "");
-  async function request(method, path3, body, bearer = auth ? auth() : null) {
-    const res = await fetchImpl(`${base}${path3}`, {
+  async function request(method, path4, body, bearer = auth ? auth() : null) {
+    const res = await fetchImpl(`${base}${path4}`, {
       method,
       headers: {
         ...bearer ? { Authorization: `Bearer ${bearer}` } : {},
@@ -4259,15 +4318,15 @@ function createEdgeApi(baseUrl, auth, fetchImpl = fetch) {
     if (!res.ok) {
       throw new EdgeApiError(
         res.status,
-        data?.error?.message ?? `Edge-API ${path3} antwortet mit ${res.status}`,
+        data?.error?.message ?? `Edge-API ${path4} antwortet mit ${res.status}`,
         data?.error?.code
       );
     }
     return data;
   }
   return {
-    async enroll(input, legacyToken) {
-      return await request("POST", "/agent/enroll", input, legacyToken ?? null);
+    async enroll(input) {
+      return await request("POST", "/agent/enroll", input, null);
     },
     async heartbeat(hb) {
       return heartbeatResponseSchema.parse(await request("POST", "/agent/heartbeat", hb));
@@ -4296,6 +4355,9 @@ function createEdgeApi(baseUrl, auth, fetchImpl = fetch) {
         "GET",
         `/agent/backups/${encodeURIComponent(backupId)}/download`
       );
+    },
+    async netbirdSetupKey() {
+      return await request("POST", "/agent/netbird/setup-key", {});
     }
   };
 }
@@ -4328,9 +4390,9 @@ function createAgent(deps) {
   async function drain() {
     while (queue.length > 0) {
       const cmd = queue.shift();
-      const label = cmd.type === "restore" ? `Wiederherstellung von \u201E${cmd.backup.name}\u201C` : `Update ${cmd.target.name} (${cmd.target.key})`;
+      const label = cmd.type === "restore" ? `Wiederherstellung von \u201E${cmd.backup.name}\u201C` : cmd.type === "backup" ? "Backup aus Edge" : `Update ${cmd.target.name} (${cmd.target.key})`;
       deps.log.info(
-        cmd.type === "restore" ? label : `${label} \u2192 ${cmd.target.version ?? "neueste"}`
+        cmd.type === "update" ? `${label} \u2192 ${cmd.target.version ?? "neueste"}` : label
       );
       await report(cmd, "running");
       try {
@@ -4359,6 +4421,7 @@ function createAgent(deps) {
     const hb = await deps.collect();
     const res = await deps.api.heartbeat(hb);
     enqueue(res.commands);
+    deps.onSetup?.(res.setup);
     return res.heartbeatIntervalSeconds;
   }
   async function run(signal) {
@@ -4484,22 +4547,45 @@ async function uploadOne(b, deps) {
   return "done";
 }
 var lastPasswordSent = null;
-async function syncBackupPassword(deps) {
-  if (!deps.haConnect) return;
-  const session = await deps.haConnect();
-  let password = null;
+async function readBackupPassword(haConnect) {
+  const session = await haConnect();
   try {
     const info = await session.call({
       type: "backup/config/info"
     });
-    password = info?.config?.create_backup?.password ?? null;
+    return info?.config?.create_backup?.password || null;
   } finally {
     session.close();
   }
+}
+async function syncBackupPassword(deps) {
+  if (!deps.haConnect) return;
+  const password = await readBackupPassword(deps.haConnect);
   if (!password || password === lastPasswordSent) return;
   await deps.api.putBackupPassword(password);
   lastPasswordSent = password;
   deps.log.info("Schl\xFCssel der Backup-Verschl\xFCsselung an Edge \xFCbertragen");
+}
+async function createManualBackup(deps) {
+  let password = null;
+  if (deps.haConnect) {
+    try {
+      password = await readBackupPassword(deps.haConnect);
+    } catch (err) {
+      deps.log.warn(`Backup-Schl\xFCssel nicht lesbar: ${err.message}`);
+    }
+  }
+  const stamp = (deps.now?.() ?? /* @__PURE__ */ new Date()).toISOString().slice(0, 16).replace("T", " ");
+  const name = `SecuDomo Edge ${stamp}`;
+  deps.log.info(`Backup \u201E${name}\u201C wird erstellt`);
+  const res = await deps.supervisor.post(
+    "/backups/new/full",
+    { name, compressed: true, ...password ? { password } : {} },
+    3 * 36e5
+  );
+  const slug = res?.slug ?? "?";
+  deps.log.info(`Backup ${slug} erstellt`);
+  return `Backup ${slug} erstellt${password ? " (verschl\xFCsselt)" : ""}, Upload nach Edge l\xE4uft`;
 }
 async function syncBackups(deps) {
   const now = deps.now?.() ?? /* @__PURE__ */ new Date();
@@ -4564,7 +4650,7 @@ function pickTemperature(zones) {
   const pool = cpu.length > 0 ? cpu : valid;
   return Math.round(Math.max(...pool.map((z) => z.milliC)) / 100) / 10;
 }
-var readText = (path3) => readFile(path3, "utf8").catch(() => null);
+var readText = (path4) => readFile(path4, "utf8").catch(() => null);
 function createHostReader(root = "") {
   return {
     async cpuTimes() {
@@ -4677,6 +4763,58 @@ function mapIntegrations(entries, manifests) {
     };
   }).sort((a, b) => a.domain.localeCompare(b.domain) || a.title.localeCompare(b.title));
 }
+function fillPlaceholders(text2, values) {
+  return text2.replace(/\{(\w+)\}/g, (m, k) => values?.[k] ?? m);
+}
+function mapRepairs(issues, translations) {
+  const severities = REPAIR_SEVERITIES;
+  return issues.filter((i) => !i.ignored && !i.dismissed_version).slice(0, 200).map((i) => {
+    const key = i.translation_key || i.issue_id;
+    const raw = translations[`component.${i.domain}.issues.${key}.title`];
+    const title = raw ? fillPlaceholders(raw, i.translation_placeholders) : `${i.domain}: ${key}`;
+    return {
+      domain: i.domain.slice(0, 100),
+      issueId: i.issue_id.slice(0, 255),
+      severity: severities.includes(i.severity ?? "") ? i.severity : "warning",
+      title: title.slice(0, 500),
+      learnMoreUrl: clip(i.learn_more_url, 500),
+      fixable: Boolean(i.is_fixable),
+      breaksInVersion: clip(i.breaks_in_ha_version, 50),
+      createdAt: clip(i.created, 50)
+    };
+  }).sort((a, b) => severities.indexOf(a.severity) - severities.indexOf(b.severity));
+}
+function mapHomeAssistantInfo(input) {
+  const port = input.core?.port;
+  return {
+    version: clip(input.config?.version ?? input.core?.version, 100),
+    port: typeof port === "number" && port > 0 && port < 65536 ? port : null,
+    ssl: typeof input.core?.ssl === "boolean" ? input.core.ssl : null,
+    internalUrl: clip(input.config?.internal_url, 500),
+    externalUrl: clip(input.config?.external_url, 500),
+    entities: input.states ? input.states.length : null,
+    areas: input.areas ? input.areas.length : null,
+    automations: input.states ? input.states.filter((s) => s.entity_id.startsWith("automation.")).length : null,
+    repairs: input.repairs ?? []
+  };
+}
+async function loadRepairs(call, language) {
+  const res = await call({ type: "repairs/list_issues" });
+  const open = (res?.issues ?? []).filter((i) => !i.ignored && !i.dismissed_version);
+  if (open.length === 0) return [];
+  let resources = {};
+  try {
+    const res2 = await call({
+      type: "frontend/get_translations",
+      language,
+      category: "issues",
+      integration: [...new Set(open.map((i) => i.domain))]
+    });
+    resources = res2?.resources ?? {};
+  } catch {
+  }
+  return mapRepairs(open, resources);
+}
 var GB = 1024 ** 3;
 var gbToBytes = (v) => v == null ? null : Math.round(v * GB);
 var message2 = (err) => err instanceof Error ? err.message : String(err);
@@ -4718,20 +4856,26 @@ function createCollector(deps) {
     ]);
     let updateEntities = [];
     let integrations = [];
+    let homeAssistant = core ? mapHomeAssistantInfo({ core }) : null;
     const ha = await settle("Home Assistant WebSocket", deps.haConnect());
     if (ha) {
       try {
-        const [states, registry, entries, manifests] = await Promise.all([
-          settle("get_states", ha.call({ type: "get_states" })),
+        const call = (msg) => ha.call(msg);
+        const [states, registry, entries, manifests, config, areas] = await Promise.all([
+          settle("get_states", call({ type: "get_states" })),
           settle(
             "entity_registry",
-            ha.call({ type: "config/entity_registry/list" })
+            call({ type: "config/entity_registry/list" })
           ),
-          settle("config_entries", ha.call({ type: "config_entries/get" })),
-          settle("manifest/list", ha.call({ type: "manifest/list" }))
+          settle("config_entries", call({ type: "config_entries/get" })),
+          settle("manifest/list", call({ type: "manifest/list" })),
+          settle("get_config", call({ type: "get_config" })),
+          settle("area_registry", call({ type: "config/area_registry/list" }))
         ]);
+        const repairs = await settle("repairs", loadRepairs(call, config?.language || "de"));
         if (states) updateEntities = mapUpdateEntities(states, registry ?? []);
         if (entries) integrations = mapIntegrations(entries, manifests ?? []);
+        homeAssistant = mapHomeAssistantInfo({ core, config, states, areas, repairs });
       } finally {
         ha.close();
       }
@@ -4774,6 +4918,7 @@ function createCollector(deps) {
         ...updateEntities
       ],
       integrations,
+      homeAssistant,
       collectErrors: errors.slice(0, 50).map((e) => e.slice(0, 500))
     };
   };
@@ -4781,24 +4926,18 @@ function createCollector(deps) {
 
 // src/config.ts
 import { readFile as readFile2 } from "node:fs/promises";
-var AGENT_VERSION = "0.3.0";
+var AGENT_VERSION = "0.6.0";
 var blankToUndefined = (v) => typeof v === "string" && v.trim() === "" ? void 0 : v;
 var optionsSchema = external_exports.object({
   api_url: external_exports.string().url("api_url muss eine URL sein, z. B. https://api.edge.secudomo.de"),
   /** Installationscode aus Edge (einmalig); danach meldet sich der Agent mit seinem Schlüssel. */
-  install_code: external_exports.preprocess(blankToUndefined, external_exports.string().trim().optional()),
-  /** Altes Gateway-Token (Agent vor 0.3.0); nur noch für den einmaligen Umstieg. */
-  token: external_exports.preprocess(
-    blankToUndefined,
-    external_exports.string().startsWith("sdgw_", "token muss mit sdgw_ beginnen").optional()
-  )
+  install_code: external_exports.preprocess(blankToUndefined, external_exports.string().trim().optional())
 });
 async function loadAgentConfig(env = process.env, optionsPath = "/data/options.json") {
   const fromFile = await readFile2(optionsPath, "utf8").then((t) => JSON.parse(t)).catch(() => ({}));
   const parsed = optionsSchema.safeParse({
     api_url: env.EDGE_API_URL ?? fromFile.api_url,
-    install_code: env.EDGE_INSTALL_CODE ?? fromFile.install_code,
-    token: env.EDGE_TOKEN ?? fromFile.token
+    install_code: env.EDGE_INSTALL_CODE ?? fromFile.install_code
   });
   if (!parsed.success) {
     const issues = parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ");
@@ -4812,7 +4951,6 @@ async function loadAgentConfig(env = process.env, optionsPath = "/data/options.j
   return {
     apiUrl: parsed.data.api_url,
     installCode: parsed.data.install_code ?? null,
-    legacyToken: parsed.data.token ?? null,
     dataDir: env.EDGE_DATA_DIR ?? "/data",
     backupDir: env.EDGE_BACKUP_DIR ?? "/backup",
     supervisorUrl,
@@ -4882,12 +5020,12 @@ function createHaConnector(url, token) {
       reject(new Error("Home Assistant: keine Antwort auf die Anmeldung"));
     }, 15e3);
     const session = {
-      call(message3, timeoutMs = 3e4) {
+      call(message4, timeoutMs = 3e4) {
         const id = nextId++;
         return new Promise((res, rej) => {
           const timer = setTimeout(() => {
             pending.delete(id);
-            rej(new Error(`Home Assistant: Zeit\xFCberschreitung bei ${String(message3.type)}`));
+            rej(new Error(`Home Assistant: Zeit\xFCberschreitung bei ${String(message4.type)}`));
           }, timeoutMs);
           pending.set(id, {
             resolve: (v) => {
@@ -4899,7 +5037,7 @@ function createHaConnector(url, token) {
               rej(e);
             }
           });
-          ws.send(JSON.stringify({ ...message3, id }));
+          ws.send(JSON.stringify({ ...message4, id }));
         });
       },
       close: () => ws.close()
@@ -4971,29 +5109,24 @@ async function ensureIdentity(opts) {
   const current = await loadIdentity(opts.dataDir);
   const newCode = opts.installCode && (!current || current.installCodeHash !== codeHash(opts.installCode));
   if (current && !newCode) return current;
-  if (!opts.installCode && !opts.legacyToken) {
+  if (!newCode) {
     throw new Error(
       "Nicht angemeldet: Installationscode aus SecuDomo Edge in der Add-on-Konfiguration eintragen."
     );
   }
   const { privateKey, publicKey } = generateKeyPairSync("ed25519");
   const x = publicKey.export({ format: "jwk" }).x;
-  const res = await opts.api.enroll(
-    { publicKey: x, ...newCode ? { installCode: opts.installCode } : {} },
-    newCode ? null : opts.legacyToken
-  );
+  const res = await opts.api.enroll({ publicKey: x, installCode: opts.installCode });
   const identity = {
     gatewayId: res.gatewayId,
     gatewayName: res.gatewayName,
     privateKeyPem: privateKey.export({ format: "pem", type: "pkcs8" }).toString(),
     publicKey: x,
-    installCodeHash: newCode ? codeHash(opts.installCode) : null,
+    installCodeHash: codeHash(opts.installCode),
     enrolledAt: (/* @__PURE__ */ new Date()).toISOString()
   };
   await saveIdentity(opts.dataDir, identity);
-  opts.log.info(
-    `Bei Edge angemeldet als \u201E${res.gatewayName}\u201C (${newCode ? "Installationscode" : "Umstieg vom alten Token"})`
-  );
+  opts.log.info(`Bei Edge angemeldet als \u201E${res.gatewayName}\u201C (Installationscode)`);
   return identity;
 }
 var b64url = (v) => Buffer.from(v).toString("base64url");
@@ -5026,15 +5159,15 @@ import { pipeline } from "node:stream/promises";
 // src/supervisor.ts
 import http from "node:http";
 var SupervisorError = class extends Error {
-  constructor(status, message3) {
-    super(message3);
+  constructor(status, message4) {
+    super(message4);
     this.status = status;
     this.name = "SupervisorError";
   }
 };
 function createSupervisorClient(baseUrl, token) {
-  function request(method, path3, body, timeoutMs) {
-    const url = new URL(path3, baseUrl);
+  function request(method, path4, body, timeoutMs) {
+    const url = new URL(path4, baseUrl);
     const payload = body === void 0 ? void 0 : JSON.stringify(body);
     return new Promise((resolve, reject) => {
       const req = http.request(
@@ -5063,7 +5196,7 @@ function createSupervisorClient(baseUrl, token) {
               reject(
                 new SupervisorError(
                   status,
-                  parsed?.message || `Supervisor ${method} ${path3} fehlgeschlagen (${status})`
+                  parsed?.message || `Supervisor ${method} ${path4} fehlgeschlagen (${status})`
                 )
               );
               return;
@@ -5074,7 +5207,7 @@ function createSupervisorClient(baseUrl, token) {
       );
       req.on(
         "timeout",
-        () => req.destroy(new Error(`Supervisor ${method} ${path3}: Zeit\xFCberschreitung`))
+        () => req.destroy(new Error(`Supervisor ${method} ${path4}: Zeit\xFCberschreitung`))
       );
       req.on("error", reject);
       if (payload) req.write(payload);
@@ -5082,12 +5215,12 @@ function createSupervisorClient(baseUrl, token) {
     });
   }
   return {
-    get: (path3) => request("GET", path3, void 0, 3e4),
+    get: (path4) => request("GET", path4, void 0, 3e4),
     // Updates: bis zu einer Stunde warten (OS-Downloads auf langsamen Leitungen).
-    post: (path3, body, timeoutMs = 60 * 6e4) => request("POST", path3, body ?? {}, timeoutMs),
-    download: (path3) => new Promise((resolve, reject) => {
+    post: (path4, body, timeoutMs = 60 * 6e4) => request("POST", path4, body ?? {}, timeoutMs),
+    download: (path4) => new Promise((resolve, reject) => {
       const req = http.get(
-        new URL(path3, baseUrl),
+        new URL(path4, baseUrl),
         { headers: { Authorization: `Bearer ${token}` }, timeout: 6e4 },
         (res) => {
           if ((res.statusCode ?? 0) >= 400) {
@@ -5095,7 +5228,7 @@ function createSupervisorClient(baseUrl, token) {
             reject(
               new SupervisorError(
                 res.statusCode ?? 0,
-                `Supervisor GET ${path3}: ${res.statusCode}`
+                `Supervisor GET ${path4}: ${res.statusCode}`
               )
             );
             return;
@@ -5106,7 +5239,7 @@ function createSupervisorClient(baseUrl, token) {
       );
       req.on(
         "timeout",
-        () => req.destroy(new Error(`Supervisor GET ${path3}: Zeit\xFCberschreitung`))
+        () => req.destroy(new Error(`Supervisor GET ${path4}: Zeit\xFCberschreitung`))
       );
       req.on("error", reject);
     })
@@ -5178,6 +5311,228 @@ async function executeRestore(cmd, deps) {
   return `Wiederhergestellt: Home Assistant, ${addons.length} Add-ons` + (skipped.length ? ` (nicht angefasst: ${skipped.join(", ")})` : "");
 }
 
+// src/setup.ts
+import { randomInt } from "node:crypto";
+import { mkdir as mkdir2, readFile as readFile4, rename as rename3, writeFile as writeFile2 } from "node:fs/promises";
+import path3 from "node:path";
+var TERMINAL_ADDON = "core_ssh";
+var FILE_EDITOR_ADDON = "core_configurator";
+var BROWSER_TOOLS = [
+  { slug: TERMINAL_ADDON, name: "Terminal & SSH" },
+  { slug: FILE_EDITOR_ADDON, name: "File editor" }
+];
+var NETBIRD_REPOSITORY = "https://github.com/netbirdio/addon-netbird";
+var NETBIRD_ADDON = "netbird";
+var SETUP_STATE_FILE = "setup-state.json";
+var LOCAL_BACKUP_AGENT = "hassio.local";
+var LOCAL_BACKUP_COPIES = 3;
+var SETUP_RECHECK_MS = 15 * 6e4;
+var message3 = (err) => err instanceof Error ? err.message : String(err);
+var normalizeUrl = (u) => (u ?? "").trim().toLowerCase().replace(/\.git$/, "").replace(/\/+$/, "");
+async function loadSetupState(dataDir) {
+  try {
+    const raw = JSON.parse(await readFile4(path3.join(dataDir, SETUP_STATE_FILE), "utf8"));
+    return raw && typeof raw === "object" ? raw : {};
+  } catch {
+    return {};
+  }
+}
+async function saveSetupState(dataDir, state) {
+  await mkdir2(dataDir, { recursive: true });
+  const file = path3.join(dataDir, SETUP_STATE_FILE);
+  await writeFile2(`${file}.tmp`, JSON.stringify(state, null, 2), { mode: 384 });
+  await rename3(`${file}.tmp`, file);
+}
+function generateBackupPassword() {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const blocks = Array.from(
+    { length: 7 },
+    () => Array.from({ length: 4 }, () => alphabet[randomInt(alphabet.length)]).join("")
+  );
+  return blocks.join("-");
+}
+async function ensureInstalled(sv, slug, log2) {
+  const { addons } = await sv.get("/store/addons");
+  const entry = (addons ?? []).find((a) => a.slug === slug);
+  if (!entry) throw new Error(`Add-on ${slug} ist im Add-on-Store nicht zu finden`);
+  if (entry.installed) return false;
+  log2.info(`Add-on ${slug} wird installiert`);
+  await sv.post(`/store/addons/${slug}/install`, {}, 30 * 6e4);
+  log2.info(`Add-on ${slug} installiert`);
+  return true;
+}
+async function ensureRunning(sv, slug, log2, change = {}, opts = {}) {
+  const restartOnChange = opts.restartOnChange ?? true;
+  const info = await sv.get(`/addons/${slug}/info`);
+  const current = info.options ?? {};
+  const options = change.options ? { ...current, ...change.options } : void 0;
+  const changed = options !== void 0 && JSON.stringify(options) !== JSON.stringify(current);
+  const body = {};
+  if (info.boot !== "auto") body.boot = "auto";
+  if (info.watchdog !== true) body.watchdog = true;
+  if (opts.ingressPanel && info.ingress_panel !== true) body.ingress_panel = true;
+  if (changed) body.options = options;
+  if (Object.keys(body).length > 0) {
+    await sv.post(`/addons/${slug}/options`, body, 6e4);
+  }
+  if (info.state !== "started") {
+    log2.info(`Add-on ${slug} wird gestartet`);
+    await sv.post(`/addons/${slug}/start`, {}, 5 * 6e4);
+  } else if (changed && restartOnChange) {
+    log2.info(`Add-on ${slug} wird mit neuer Konfiguration neu gestartet`);
+    await sv.post(`/addons/${slug}/restart`, {}, 5 * 6e4);
+  }
+  return { info, changed };
+}
+async function ensureSelfWatchdog(sv) {
+  const self = await sv.get("/addons/self/info");
+  if (self.watchdog !== true) await sv.post("/addons/self/options", { watchdog: true }, 6e4);
+}
+async function ensureBrowserTool(deps, slug) {
+  await ensureInstalled(deps.supervisor, slug, deps.log);
+  await ensureRunning(deps.supervisor, slug, deps.log, {}, { ingressPanel: true });
+}
+async function netbirdSlug(sv, log2) {
+  const find = async () => {
+    const repos = await sv.get(
+      "/store/repositories"
+    );
+    const list = Array.isArray(repos) ? repos : repos.repositories ?? [];
+    return list.find((r) => normalizeUrl(r.source ?? r.url) === normalizeUrl(NETBIRD_REPOSITORY));
+  };
+  let repo = await find();
+  if (!repo) {
+    log2.info("NetBird-Repository wird dem Add-on-Store hinzugef\xFCgt");
+    await sv.post("/store/repositories", { repository: NETBIRD_REPOSITORY }, 5 * 6e4);
+    repo = await find();
+    if (!repo) throw new Error("NetBird-Repository nach dem Hinzuf\xFCgen nicht im Store");
+  }
+  return `${repo.slug}_${NETBIRD_ADDON}`;
+}
+async function ensureNetbird(deps, setup) {
+  const sv = deps.supervisor;
+  const now = deps.now?.() ?? /* @__PURE__ */ new Date();
+  const slug = await netbirdSlug(sv, deps.log);
+  await ensureInstalled(sv, slug, deps.log);
+  const state = await loadSetupState(deps.dataDir);
+  const keyValid = state.netbirdKeyExpiresAt !== void 0 && (state.netbirdKeyExpiresAt === null || Date.parse(state.netbirdKeyExpiresAt) > now.getTime());
+  if (!setup.netbirdJoined && !keyValid) {
+    let key;
+    try {
+      key = await deps.api.netbirdSetupKey();
+    } catch (err) {
+      if (err instanceof EdgeApiError && err.status === 409) {
+        deps.log.info(`NetBird: ${err.message}`);
+        await ensureRunning(sv, slug, deps.log);
+        return;
+      }
+      throw err;
+    }
+    const info = await sv.get(`/addons/${slug}/info`);
+    const hostname = typeof info.options?.hostname === "string" ? info.options.hostname : "";
+    await ensureRunning(sv, slug, deps.log, {
+      options: {
+        management_url: key.managementUrl,
+        setup_key: key.setupKey,
+        // Name nur beim ersten Mal: ein neuer Name erzeugt in NetBird ein neues Gerät.
+        hostname: hostname || key.hostname
+      }
+    });
+    await saveSetupState(deps.dataDir, {
+      ...state,
+      netbirdKeyExpiresAt: key.expiresAt,
+      netbirdConfiguredAt: now.toISOString()
+    });
+    deps.log.info(`NetBird mit Setup-Key von Edge eingerichtet (${key.managementUrl})`);
+    return;
+  }
+  await ensureRunning(
+    sv,
+    slug,
+    deps.log,
+    setup.netbirdJoined ? { options: { setup_key: "" } } : {},
+    { restartOnChange: false }
+  );
+}
+async function ensureHaBackups(deps) {
+  if (!deps.haConnect) return;
+  const state = await loadSetupState(deps.dataDir);
+  if (state.haBackupsConfiguredAt) return;
+  const session = await deps.haConnect();
+  try {
+    const info = await session.call({ type: "backup/config/info" });
+    const config = info?.config ?? {};
+    const alreadySet = config.automatic_backups_configured === true || (config.schedule?.recurrence ?? "never") !== "never";
+    if (!alreadySet) {
+      const password = config.create_backup?.password || (deps.newBackupPassword ?? generateBackupPassword)();
+      await session.call({
+        type: "backup/config/update",
+        create_backup: {
+          agent_ids: [LOCAL_BACKUP_AGENT],
+          include_all_addons: true,
+          include_database: true,
+          include_folders: ["share", "ssl", "media", "addons/local"],
+          password
+        },
+        retention: { copies: LOCAL_BACKUP_COPIES, days: null },
+        schedule: { recurrence: "daily", time: null, days: [] },
+        automatic_backups_configured: true
+      });
+      deps.log.info(
+        "Automatische Backups in Home Assistant eingeschaltet (t\xE4glich, verschl\xFCsselt)"
+      );
+    } else {
+      deps.log.info("Automatische Backups sind in Home Assistant schon eingerichtet");
+    }
+  } finally {
+    session.close();
+  }
+  await saveSetupState(deps.dataDir, {
+    ...await loadSetupState(deps.dataDir),
+    haBackupsConfiguredAt: (deps.now?.() ?? /* @__PURE__ */ new Date()).toISOString()
+  });
+}
+async function reconcileSetup(deps, setup) {
+  const failed = [];
+  const step = async (name, fn) => {
+    try {
+      await fn();
+    } catch (err) {
+      failed.push(name);
+      deps.log.warn(`Einrichtung \u201E${name}\u201C fehlgeschlagen: ${message3(err)}`);
+    }
+  };
+  await step("Watchdog des Agenten", () => ensureSelfWatchdog(deps.supervisor));
+  if (setup.remoteAccess) {
+    await step("NetBird", () => ensureNetbird(deps, setup));
+  }
+  for (const tool of BROWSER_TOOLS) {
+    await step(tool.name, () => ensureBrowserTool(deps, tool.slug));
+  }
+  if (setup.backupEnabled) await step("Backups in Home Assistant", () => ensureHaBackups(deps));
+  return failed;
+}
+function createSetupRunner(deps) {
+  let running = null;
+  let lastKey = null;
+  let lastRun = 0;
+  const now = () => (deps.now?.() ?? /* @__PURE__ */ new Date()).getTime();
+  return {
+    trigger(setup) {
+      if (running) return null;
+      const key = JSON.stringify(setup);
+      if (key === lastKey && now() - lastRun < SETUP_RECHECK_MS) return null;
+      lastKey = key;
+      lastRun = now();
+      running = reconcileSetup(deps, setup).finally(() => {
+        running = null;
+      });
+      return running;
+    },
+    idle: () => running ?? Promise.resolve([])
+  };
+}
+
 // src/main.ts
 var log = {
   info: (m) => console.log(`[INFO] ${m}`),
@@ -5194,12 +5549,19 @@ async function main() {
   const identity = await ensureIdentity({
     dataDir: config.dataDir,
     installCode: config.installCode,
-    legacyToken: config.legacyToken,
     api: createEdgeApi(config.apiUrl, null),
     log
   });
   const api = createEdgeApi(config.apiUrl, deviceTokenSigner(identity));
   log.info(`Angemeldet als \u201E${identity.gatewayName}\u201C (${identity.gatewayId})`);
+  let backupEnabled = true;
+  const setupRunner = createSetupRunner({
+    supervisor,
+    api,
+    haConnect,
+    dataDir: config.dataDir,
+    log
+  });
   const agent = createAgent({
     collect: createCollector({
       supervisor,
@@ -5208,8 +5570,25 @@ async function main() {
       agentVersion: AGENT_VERSION
     }),
     api,
-    execute: (cmd) => cmd.type === "restore" ? executeRestore(cmd, { supervisor, api, backupDir: config.backupDir, log }) : executeUpdate(cmd, { supervisor, haConnect }),
-    log
+    execute: async (cmd) => {
+      if (cmd.type === "restore") {
+        return executeRestore(cmd, { supervisor, api, backupDir: config.backupDir, log });
+      }
+      if (cmd.type === "backup") {
+        const done = await createManualBackup({ supervisor, haConnect, log });
+        void backupTick();
+        return done;
+      }
+      return executeUpdate(cmd, { supervisor, haConnect });
+    },
+    log,
+    onSetup: (setup) => {
+      if (setup.backupEnabled !== backupEnabled) {
+        log.info(`Backups nach Edge ${setup.backupEnabled ? "ein" : "aus"}geschaltet`);
+      }
+      backupEnabled = setup.backupEnabled;
+      setupRunner.trigger(setup);
+    }
   });
   const stop = new AbortController();
   for (const signal of ["SIGTERM", "SIGINT"]) {
@@ -5219,8 +5598,13 @@ async function main() {
     });
   }
   let backupRunning = false;
+  let backupAgain = false;
   const backupTick = async () => {
-    if (backupRunning || stop.signal.aborted) return;
+    if (stop.signal.aborted || !backupEnabled) return;
+    if (backupRunning) {
+      backupAgain = true;
+      return;
+    }
     backupRunning = true;
     try {
       await syncBackupPassword({ supervisor, api, haConnect, log }).catch((err) => {
@@ -5240,6 +5624,10 @@ async function main() {
       }
     } finally {
       backupRunning = false;
+    }
+    if (backupAgain) {
+      backupAgain = false;
+      await backupTick();
     }
   };
   const first = setTimeout(() => void backupTick(), FIRST_BACKUP_SYNC_MS);
